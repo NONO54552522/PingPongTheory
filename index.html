@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071a2b">
+  <title>PINGPONGTHEORIE — L'encyclopédie du tennis de table</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-ball"></span>PINGPONG<span>THEORIE</span></a>
+    <nav><a href="#encyclopedie">Encyclopédie</a><a href="#assistant">Assistant</a><a href="#apropos">Le projet</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">LE SAVOIR DU TENNIS DE TABLE</p>
+        <h1>Tout le ping.<br><em>En profondeur.</em></h1>
+        <p class="lead">Histoire, règles, champions, compétitions et matériel : un espace pour comprendre le tennis de table, de ses origines aux pratiques actuelles.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#assistant">Poser une question</a>
+          <a class="button secondary" href="#encyclopedie">Explorer les thèmes</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Illustration d'une balle de tennis de table">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="paddle"><div class="paddle-handle"></div></div>
+        <div class="ping-ball"></div>
+        <div class="art-caption">CURIOSITÉ · PRÉCISION · PASSION</div>
+      </div>
+    </section>
+
+    <section class="section" id="encyclopedie">
+      <div class="section-heading"><div><p class="eyebrow">EXPLORER</p><h2>L'encyclopédie</h2></div><p>Une base de connaissances appelée à grandir avec tes documents et tes recherches.</p></div>
+      <div class="topic-grid">
+        <article class="topic"><span>01</span><div class="topic-icon">⌛</div><h3>Histoire</h3><p>Origines, grandes dates et évolution du sport.</p></article>
+        <article class="topic"><span>02</span><div class="topic-icon">⚖</div><h3>Règles & arbitrage</h3><p>Règlements, services, points et situations de jeu.</p></article>
+        <article class="topic"><span>03</span><div class="topic-icon">🏆</div><h3>Joueurs & palmarès</h3><p>Portraits, carrières, titres et records vérifiés.</p></article>
+        <article class="topic"><span>04</span><div class="topic-icon">🏓</div><h3>Matériel</h3><p>Bois, revêtements, balles et innovations.</p></article>
+        <article class="topic"><span>05</span><div class="topic-icon">🌍</div><h3>Compétitions</h3><p>Jeux olympiques, championnats et circuits.</p></article>
+        <article class="topic"><span>06</span><div class="topic-icon">🇫🇷</div><h3>Tennis de table français</h3><p>FFTT, clubs, équipes et histoire nationale.</p></article>
+      </div>
+    </section>
+
+    <section class="assistant-section" id="assistant">
+      <div class="assistant-intro">
+        <p class="eyebrow">ASSISTANT DOCUMENTAIRE</p>
+        <h2>Une question<br>sur le ping ?</h2>
+        <p>Cette première version est une maquette fonctionnelle. Elle répond à quelques questions de démonstration. La connexion à un véritable modèle IA et à une base documentaire sera ajoutée dans une prochaine étape.</p>
+        <div class="notice">Les réponses de démonstration ne remplacent pas la consultation du règlement officiel à jour.</div>
+      </div>
+      <div class="chat-card">
+        <div class="chat-head"><div class="status-dot"></div><div><strong>Assistant PINGPONGTHEORIE</strong><small>Prototype · connaissances limitées</small></div></div>
+        <div class="chat-messages" id="messages" aria-live="polite">
+          <div class="message bot">Bonjour ! Je suis l'assistant de PINGPONGTHEORIE. Pose-moi une question sur l'histoire ou les règles du tennis de table.</div>
+        </div>
+        <div class="suggestions">
+          <button class="suggestion" data-question="À combien de points se joue une manche ?">Combien de points par manche ?</button>
+          <button class="suggestion" data-question="Quelles sont les grandes origines du tennis de table ?">Les origines du ping</button>
+          <button class="suggestion" data-question="Quand faut-il changer de serveur ?">Le changement de service</button>
+        </div>
+        <form id="chat-form" class="chat-form">
+          <input id="question" type="text" placeholder="Écris ta question..." autocomplete="off" required>
+          <button class="send" type="submit" aria-label="Envoyer">➜</button>
+        </form>
+        <p class="chat-foot">Prototype local — aucune question n'est envoyée à un service externe.</p>
+      </div>
+    </section>
+
+    <section class="admin-section" id="admin">
+      <div class="section-heading"><div><p class="eyebrow">CONSTRUIRE LE SAVOIR</p><h2>Espace de préparation documentaire</h2></div><p>Ajoute des notes de travail dans ce navigateur pour préparer la future base de connaissances.</p></div>
+      <div class="admin-card">
+        <label for="doc-title">Titre du document ou de la note</label>
+        <input id="doc-title" placeholder="Ex. Règlement : le service">
+        <label for="doc-category">Thème</label>
+        <select id="doc-category"><option>Histoire</option><option>Règles & arbitrage</option><option>Joueurs & palmarès</option><option>Matériel</option><option>Compétitions</option><option>Tennis de table français</option></select>
+        <label for="doc-content">Contenu / résumé / référence de la source</label>
+        <textarea id="doc-content" rows="4" placeholder="Colle tes notes et indique la source, la date et la page si possible."></textarea>
+        <button id="save-note" class="button primary">Enregistrer cette note</button>
+        <p class="small-muted">Les notes restent uniquement dans le stockage local de ce navigateur. Ce n'est pas encore un espace administrateur sécurisé ni une base partagée.</p>
+        <div id="notes-list" class="notes-list"></div>
+        <button id="export-notes" class="button secondary">Exporter mes notes (JSON)</button>
+      </div>
+    </section>
+
+    <section class="about section" id="apropos">
+      <p class="eyebrow">LE PROJET</p><h2>La connaissance avant tout.</h2>
+      <p>PINGPONGTHEORIE a pour ambition de rendre l'histoire et les règles du tennis de table accessibles, précises et vérifiables. Chaque information importante devra être accompagnée d'une source, d'une date et, lorsque c'est pertinent, de sa période de validité.</p>
+    </section>
+  </main>
+  <footer><a class="brand" href="#"><span class="brand-ball"></span>PINGPONG<span>THEORIE</span></a><p>Projet indépendant en construction · Version prototype 0.1</p></footer>
+  <script src="app.js"></script>
+</body>
+</html>
